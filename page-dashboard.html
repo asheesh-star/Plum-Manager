@@ -1,0 +1,168 @@
+    <div class="page active" id="page-dashboard">
+
+      <!-- Online Ordering Paused banner — shown on dashboard when ordering is paused -->
+      <div id="dashPauseBanner" style="display:none;background:rgba(245,158,11,.12);border:1.5px solid var(--amber);border-radius:14px;padding:12px 14px;margin-bottom:12px;align-items:center;gap:10px">
+        <span style="font-size:18px">⚠️</span>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:800;color:var(--amber)">POS Blocking All Online Orders</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px" id="dashPauseBannerSub">Paused until manually re-enabled</div>
+        </div>
+        <button onclick="resumeFromBanner()" style="padding:6px 12px;border-radius:8px;border:1.5px solid var(--amber);background:transparent;color:var(--amber);font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap">Resume</button>
+      </div>
+      <div class="card" style="padding:12px 16px">
+        <div class="card-title" style="margin-bottom:10px">Store Status</div>
+
+        <!-- Status row: Status | Open Orders | Alerts — all identical alignment -->
+        <div class="status-grid">
+          <div class="stat-cell">
+            <div class="stat-label">Status</div>
+            <div class="stat-value green">Open</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-cell" style="cursor:pointer;position:relative" onclick="openOrdersModal('📋 Open Orders','openOrdersCount')">
+            <div class="stat-label">Open Orders</div>
+            <div class="stat-value amber" id="openOrdersCount">27</div>
+            <span style="position:absolute;top:0;right:6px;font-size:10px;color:var(--amber);opacity:.6">›</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-cell" style="cursor:pointer;position:relative" onclick="openModal('alertsModal');setTimeout(()=>applyModalTheme('#alertsModal'),10)">
+            <div class="stat-label">Alerts</div>
+            <div class="stat-value red">6</div>
+            <span style="position:absolute;top:0;right:6px;font-size:10px;color:var(--red);opacity:.6">›</span>
+          </div>
+        </div>
+
+        <!-- Order Breakdown: Online vs In-Store -->
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+          <div class="card-title" style="margin-bottom:8px">Order Breakdown</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;justify-content:space-between" onclick="openOrdersModal('🌐 Online Orders','ordersOnline')">
+              <div style="font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase">🌐 Online</div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span style="font-size:18px;font-weight:900;color:var(--accent2);line-height:1" id="ordersOnline">18</span>
+                <span style="font-size:10px;color:var(--text3)">orders</span>
+                <span style="font-size:12px;color:var(--text3)">›</span>
+              </div>
+            </div>
+
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;justify-content:space-between" onclick="openOrdersModal('🍽 In-Store Orders','ordersInStore')">
+              <div style="font-size:9px;color:var(--text3);font-weight:700;text-transform:uppercase">🍽 In-Store</div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span style="font-size:18px;font-weight:900;color:var(--blue);line-height:1" id="ordersInStore">9</span>
+                <span style="font-size:10px;color:var(--text3)">orders</span>
+                <span style="font-size:12px;color:var(--text3)">›</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Menu Status: 86\'ing & Inactive tiles -->
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
+          <div class="card-title" style="margin-bottom:8px">Menu Status</div>
+          <div style="display:grid;grid-template-columns:1fr;gap:8px">
+
+            <div style="background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;justify-content:space-between" onclick="navTo('menu',null,'drnav-menu');setTimeout(()=>{activeStatusFilter='86d';buildMenuToolbar();renderMenuItems();},120)">
+              <div style="font-size:9px;color:var(--red);font-weight:700;text-transform:uppercase">🚫 86'd Items</div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span style="font-size:18px;font-weight:900;color:var(--red);line-height:1" id="dash86Count">1</span>
+                <span style="font-size:10px;color:var(--red);opacity:0.8">items</span>
+                <span style="font-size:12px;color:var(--red);opacity:0.8">›</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Current Shift card -->
+      <div class="card" onclick="navTo('staff',null,'drnav-staff')" style="cursor:pointer" id="staffDashCard">
+        <!-- rendered by renderStaffDashCard() -->
+      </div>
+
+      <!-- Today's Sales — with Revenue Center toggle -->
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div class="card-title" style="margin-bottom:0">Today's Sales</div>
+          <div style="text-align:right">
+            <div style="font-size:20px;font-weight:900;color:var(--text)" id="salesTotalDisplay">$4,820</div>
+          </div>
+        </div>
+        <!-- View toggle: Chart | Revenue Centers | Payment -->
+        <div class="sales-toggle" style="display:flex;border-radius:8px;padding:3px;margin-bottom:10px;gap:2px">
+          <button id="salesTabChart" onclick="setSalesView('chart')" style="flex:1;border:none;border-radius:6px;padding:5px;font-size:11px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;transition:all .2s">📊 Chart</button>
+          <button id="salesTabRC"    onclick="setSalesView('rc')"    style="flex:1;border:none;border-radius:6px;padding:5px;font-size:11px;font-weight:700;cursor:pointer;background:transparent;color:var(--text2);transition:all .2s">🏷 Revenue</button>
+          <button id="salesTabPay"   onclick="setSalesView('pay')"   style="flex:1;border:none;border-radius:6px;padding:5px;font-size:11px;font-weight:700;cursor:pointer;background:transparent;color:var(--text2);transition:all .2s">💳 Payment</button>
+        </div>
+        <!-- Chart view -->
+        <div id="salesChartView">
+          <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
+          <div id="chartFooter" style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <span style="font-size:11px;color:var(--text3)" id="chartSubLabel">Hourly breakdown · 82 orders</span>
+            <span style="font-size:11px;font-weight:700;color:var(--text2)">Avg <span id="avgOrderVal" style="color:var(--accent2)">$58.78</span>/order</span>
+          </div>
+        </div>
+        <!-- Revenue Centers view -->
+        <div id="salesRCView" style="display:none">
+          <div style="display:flex;flex-direction:column;gap:8px" id="rcRowsContainer"></div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;color:var(--text3)" id="rcTotalOrders">82 total orders today</span>
+            <span style="font-size:12px;font-weight:800;color:var(--text)" id="rcTotalSales">Total: $4,820</span>
+          </div>
+        </div>
+        <!-- Payment Types view -->
+        <div id="salesPayView" style="display:none">
+          <div style="display:flex;flex-direction:column;gap:8px" id="payRowsContainer"></div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:11px;color:var(--text3)" id="payTotalTips">Total tips: $474</span>
+            <span style="font-size:12px;font-weight:800;color:var(--text)" id="payTotalAmount">Total: $4,820</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Store Health card -->
+      <div class="card" style="padding:12px 16px;cursor:pointer" onclick="openHealthPage()">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+          <div class="card-title" style="margin-bottom:0">Store Health</div>
+          <span id="healthOverallBadge" class="health-section-badge red">1 Issue</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div class="health-mini-tile" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px" onclick="event.stopPropagation();openHealthPage('terminals')">
+            <span class="health-dot green" id="hdot-terminals"></span>
+            <div style="flex:1">
+              <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase">Terminals</div>
+              <div style="font-size:11px;font-weight:800;color:var(--text)" id="hlabel-terminals">2 Online</div>
+            </div>
+            <span style="font-size:13px;color:var(--text3)">›</span>
+          </div>
+          <div class="health-mini-tile" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px" onclick="event.stopPropagation();openHealthPage('printers')">
+            <span class="health-dot red" id="hdot-printers"></span>
+            <div style="flex:1">
+              <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase">Printers</div>
+              <div style="font-size:11px;font-weight:800;color:var(--text)" id="hlabel-printers">1 Offline</div>
+            </div>
+            <span style="font-size:13px;color:var(--text3)">›</span>
+          </div>
+          <div class="health-mini-tile" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px" onclick="event.stopPropagation();openHealthPage('payments')">
+            <span class="health-dot green" id="hdot-payments"></span>
+            <div style="flex:1">
+              <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase">Payments</div>
+              <div style="font-size:11px;font-weight:800;color:var(--text)" id="hlabel-payments">All Ready</div>
+            </div>
+            <span style="font-size:13px;color:var(--text3)">›</span>
+          </div>
+          <div class="health-mini-tile" style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px" onclick="event.stopPropagation();openHealthPage('loyalty')">
+            <span class="health-dot green" id="hdot-loyalty"></span>
+            <div style="flex:1">
+              <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase">Gift & Loyalty</div>
+              <div style="font-size:11px;font-weight:800;color:var(--text)" id="hlabel-loyalty">Active</div>
+            </div>
+            <span style="font-size:13px;color:var(--text3)">›</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dashboard -->

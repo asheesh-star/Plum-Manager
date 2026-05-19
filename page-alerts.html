@@ -1,0 +1,36 @@
+    <div class="page" id="page-alerts">
+
+      <!-- Filter pills — horizontal, tappable, filterable -->
+      <div class="alert-filters">
+        <div class="alert-pill active" id="filter-all" onclick="setAlertFilter('all',this)">
+          <span>All</span>
+          <span class="pill-count" id="filter-all-count">6</span>
+        </div>
+        <div class="alert-pill" id="filter-high" onclick="setAlertFilter('high',this)">
+          <span class="pill-dot" style="background:var(--red)"></span>
+          <span>High</span>
+          <span class="pill-count red" id="filter-high-count">3</span>
+        </div>
+        <div class="alert-pill" id="filter-medium" onclick="setAlertFilter('medium',this)">
+          <span class="pill-dot" style="background:var(--amber)"></span>
+          <span>Medium</span>
+          <span class="pill-count amber" id="filter-medium-count">2</span>
+        </div>
+        <div class="alert-pill" id="filter-low" onclick="setAlertFilter('low',this)">
+          <span class="pill-dot" style="background:var(--blue)"></span>
+          <span>Low</span>
+          <span class="pill-count blue" id="filter-low-count">1</span>
+        </div>
+        <div class="alert-pill" id="filter-resolved" onclick="setAlertFilter('resolved',this)">
+          <span class="pill-dot" style="background:var(--green)"></span>
+          <span>Resolved</span>
+          <span class="pill-count green" id="filter-resolved-count">0</span>
+        </div>
+      </div>
+
+      <!-- Alert list — single source of truth -->
+      <div class="card" style="padding:14px">
+        <div id="alertsListInline"></div>
+      </div>
+
+    </div><!-- /alerts -->

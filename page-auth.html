@@ -1,0 +1,99 @@
+    <div class="page" id="page-auth">
+
+      <div class="card" style="padding:14px">
+        <div id="pendingCardsList">
+
+        <div class="pending-card severity-high"
+          data-check-total="$62.50" data-customer="Table 7 — Dine-In" data-rc="Dine-In">
+          <div class="pending-top">
+            <span class="pending-label">⚠ Void Request</span>
+            <span class="pending-amount">$9.99</span>
+          </div>
+          <div class="pending-desc">Order #10228 — Margherita Pizza × 1</div>
+          <div class="pending-meta-row">
+            <span class="pending-staff">👤 Sarah M. (Server #4)</span>
+            <span class="pending-terminal">🖥 Terminal #3 – Bar</span>
+            <span class="pending-time" id="ptime-1">20 sec ago</span>
+          </div>
+          <div class="pending-actions">
+            <button class="btn-approve" onclick="triggerApprove(this,'Void approved')">✓ Approve</button>
+            <button class="btn-deny" onclick="triggerDeny(this,'Void denied')">✗ Deny</button>
+          </div>
+        </div>
+
+        <div class="pending-card severity-med"
+          data-check-total="$38.00" data-customer="Table 3 — Dine-In" data-rc="Dine-In">
+          <div class="pending-top">
+            <span class="pending-label">⚠ Comp Request</span>
+            <span class="pending-amount med">$12.00</span>
+          </div>
+          <div class="pending-desc">Order #10215 — Comp 50%</div>
+          <div class="pending-meta-row">
+            <span class="pending-staff">👤 Tom B. (Server #2)</span>
+            <span class="pending-terminal">🖥 Terminal #1 – Front</span>
+            <span class="pending-time" id="ptime-2">1 min ago</span>
+          </div>
+          <div class="pending-actions">
+            <button class="btn-approve" onclick="triggerApprove(this,'Comp approved')">✓ Approve</button>
+            <button class="btn-deny" onclick="triggerDeny(this,'Comp denied')">✗ Deny</button>
+          </div>
+        </div>
+
+        <div class="pending-card severity-low"
+          data-check-total="$34.50" data-customer="Chris P. — DoorDash" data-rc="Delivery">
+          <div class="pending-top">
+            <span class="pending-label">⚠ Cancellation</span>
+            <span class="pending-amount low">$34.50</span>
+          </div>
+          <div class="pending-desc">Order #10201 — Full order cancel</div>
+          <div class="pending-meta-row">
+            <span class="pending-staff">👤 Amy K. (Server #7)</span>
+            <span class="pending-terminal">🖥 Terminal #2 – Patio</span>
+            <span class="pending-time" id="ptime-3">2 min ago</span>
+          </div>
+          <div class="pending-actions">
+            <button class="btn-approve" onclick="triggerApprove(this,'Cancellation approved')">✓ Approve</button>
+            <button class="btn-deny" onclick="triggerDeny(this,'Cancellation denied')">✗ Deny</button>
+          </div>
+        </div>
+
+        <div class="pending-card severity-high"
+          data-check-total="$90.00" data-customer="Table 11 — Dine-In" data-rc="Dine-In">
+          <div class="pending-top">
+            <span class="pending-label">⚠ Discount Override</span>
+            <span class="pending-amount high">$27.00</span>
+          </div>
+          <div class="pending-desc">Order #10233 — 30% manager discount applied</div>
+          <div class="pending-meta-row">
+            <span class="pending-staff">👤 Jake R. (Server #3)</span>
+            <span class="pending-terminal">🖥 Terminal #1 – Front</span>
+            <span class="pending-time" id="ptime-4">3 min ago</span>
+          </div>
+          <div class="pending-actions">
+            <button class="btn-approve" onclick="triggerApprove(this,'Discount approved')">✓ Approve</button>
+            <button class="btn-deny" onclick="triggerDeny(this,'Discount denied')">✗ Deny</button>
+          </div>
+        </div>
+
+        <div class="pending-card severity-med"
+          data-check-total="$18.75" data-customer="Maya R. — Uber Eats" data-rc="Delivery">
+          <div class="pending-top">
+            <span class="pending-label">⚠ Refund Request</span>
+            <span class="pending-amount med">$18.75</span>
+          </div>
+          <div class="pending-desc">Order #10189 — Customer complaint, partial refund</div>
+          <div class="pending-meta-row">
+            <span class="pending-staff">👤 Lisa M. (Server #5)</span>
+            <span class="pending-terminal">🖥 Terminal #3 – Bar</span>
+            <span class="pending-time" id="ptime-5">4 min ago</span>
+          </div>
+          <div class="pending-actions">
+            <button class="btn-approve" onclick="triggerApprove(this,'Refund approved')">✓ Approve</button>
+            <button class="btn-deny" onclick="triggerDeny(this,'Refund denied')">✗ Deny</button>
+          </div>
+        </div>
+
+        </div><!-- /pendingCardsList -->
+      </div>
+
+    </div><!-- /auth -->

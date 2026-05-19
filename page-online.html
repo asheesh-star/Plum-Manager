@@ -1,0 +1,115 @@
+    <div class="page" id="page-online">
+
+      <!-- ── Banner: POS Terminal Paused ── -->
+      <div id="pauseBanner" style="display:none;background:rgba(245,158,11,.12);border:1.5px solid var(--amber);border-radius:14px;padding:12px 14px;align-items:center;gap:10px;margin-bottom:4px">
+        <span style="font-size:18px">⚠️</span>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:800;color:var(--amber)">POS Blocking All Online Orders</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px" id="pauseBannerSub">Paused until manually re-enabled</div>
+        </div>
+        <button onclick="resumeFromBanner()" style="padding:5px 10px;border-radius:8px;border:1.5px solid var(--amber);background:transparent;color:var(--amber);font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap">Resume</button>
+      </div>
+
+      <!-- ── Banner: Store Disabled ── -->
+      <div id="disableStoreBanner" style="display:none;background:rgba(239,68,68,.08);border:1.5px solid rgba(239,68,68,.3);border-radius:14px;padding:12px 14px;align-items:center;gap:10px;margin-bottom:4px">
+        <span style="font-size:18px">🚫</span>
+        <div style="flex:1">
+          <div style="font-size:13px;font-weight:800;color:var(--red)">Plum Store Disabled</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px">Not accepting Plum Ordering orders</div>
+        </div>
+      </div>
+
+      <!-- ════════ SECTION 1: Plum POS Terminal ════════ -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:4px">🖥 Plum POS Terminal</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:14px">Stops the POS from accepting new online orders from Plum Ordering and third-party platforms. Does not affect in-store or kiosk orders.</div>
+
+        <div class="oo-row" style="margin-bottom:0">
+          <div>
+            <div class="oo-label">Pause Online Ordering</div>
+            <div class="oo-sub" id="pauseStatus">POS is accepting online orders</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="pauseToggle" onchange="handlePauseToggle(this)">
+            <div class="toggle-track"></div><div class="toggle-thumb"></div>
+          </label>
+        </div>
+      </div>
+
+      <!-- ════════ SECTION 2: Plum Ordering Settings ════════ -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:4px">🌸 Plum Ordering Settings</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:14px">Settings specific to your Plum Ordering storefront. These only affect orders coming through Plum Ordering.</div>
+
+        <!-- i) Disable Store -->
+        <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px">
+            <div>
+              <div class="oo-label">Disable Store</div>
+              <div class="oo-sub">Disable all Plum Ordering channels</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="disableStoreToggleChk" onchange="handleDisableStoreToggle(this)">
+              <div class="toggle-track"></div><div class="toggle-thumb"></div>
+            </label>
+          </div>
+          <div id="disableStoreExpanded" style="display:none;padding:0 14px 14px;border-top:1px solid var(--border)">
+            <div id="disableStoreCardBody" style="padding-top:14px"></div>
+            <button onclick="saveDisableStore()" class="save-btn" style="margin-top:14px">Disable Store</button>
+          </div>
+        </div>
+
+        <!-- ii) Order Throttling -->
+        <div style="border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px">
+            <div>
+              <div class="oo-label">Enable Order Throttling</div>
+              <div class="oo-sub">Limit orders per 15-minute window</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="throttleToggleChk" onchange="handleThrottleToggle(this)">
+              <div class="toggle-track"></div><div class="toggle-thumb"></div>
+            </label>
+          </div>
+          <div id="throttleExpanded" style="display:none;padding:0 14px 14px;border-top:1px solid var(--border)">
+            <div style="font-size:11px;color:var(--text3);padding-top:12px;margin-bottom:14px">By enabling order throttling, a specified number of orders will be permitted every 15 minutes.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:6px">Orders per window</div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <button onclick="changeThrottleOrders(-1)" style="width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border);background:transparent;font-size:16px;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0">−</button>
+                  <div style="font-size:15px;font-weight:800;color:var(--text);min-width:28px;text-align:center" id="throttleOrdersVal">10</div>
+                  <button onclick="changeThrottleOrders(1)" style="width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border);background:transparent;font-size:16px;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0">+</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);margin-bottom:6px">Max amount / window</div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <button onclick="changeThrottleAmount(-50)" style="width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border);background:transparent;font-size:16px;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0">−</button>
+                  <div style="font-size:15px;font-weight:800;color:var(--text);min-width:36px;text-align:center" id="throttleAmountVal">500</div>
+                  <button onclick="changeThrottleAmount(50)" style="width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border);background:transparent;font-size:16px;cursor:pointer;color:var(--text);display:flex;align-items:center;justify-content:center;flex-shrink:0">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delay + Schedule Ahead -->
+        <div class="oo-row">
+          <div>
+            <div class="oo-label">Delay Online Orders</div>
+            <div class="oo-sub">Extra prep time per Plum order</div>
+          </div>
+          <div class="stepper">
+            <button class="step-btn" onclick="changeDelay(-5)">−</button>
+            <div class="step-val" id="delayVal">10 min</div>
+            <button class="step-btn" onclick="changeDelay(5)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:sticky;bottom:-16px;margin:auto -16px -16px;padding:16px;background:var(--bg);border-top:1px solid var(--border);z-index:20">
+        <button class="save-btn" id="saveOnlineBtn" onclick="saveOnlineSettings()" style="margin-top:0">Save Settings</button>
+      </div>
+
+    </div><!-- /online -->

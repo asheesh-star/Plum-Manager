@@ -1,0 +1,23 @@
+    <div class="page" id="page-store">
+
+      <div class="card">
+        <div class="card-title">Store Hours</div>
+        <div class="hours-list" id="hoursListEl"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Holiday Override</div>
+        <div class="oo-row" style="margin-bottom:0">
+          <div class="holiday-info">
+            <div class="oo-label">Close Store for Holiday</div>
+            <div class="oo-sub">Temporarily disable all ordering</div>
+          </div>
+          <label class="toggle"><input type="checkbox" onchange="confirmHolidayToggle(this)"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+        </div>
+      </div>
+
+      <div style="position:sticky;bottom:-16px;margin:auto -16px -16px;padding:16px;background:var(--bg);border-top:1px solid var(--border);z-index:20">
+        <button class="save-btn" id="saveStoreBtn" onclick="saveStoreSettings()" style="margin-top:0">Save Store Settings</button>
+      </div>
+
+    </div><!-- /store -->
